@@ -63,8 +63,8 @@ jobs:
           Set-Content -Path $manifestPath -Value $content -Encoding UTF8
           
           # Git config
-          git config user.name "github-actions"
-          git config user.email "ajjukes1126@gmail.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           
           # Check if manifest changed and commit it
           $status = git status --porcelain

@@ -25,7 +25,7 @@ This report documents the findings from a detailed architectural analysis, stati
 ## 2. Critical Findings & Security/Data-Safety Bugs
 
 ### 🚨 Major Bug: Deduplication Path Inconsistency in `Resolve-DriveDuplicates`
-* **File**: [`DriveTools.psm1`](file:///c:/Users/ajjuk/Documents/PowerShell/Modules/DriveTools/DriveTools.psm1#L1310-L1397)
+* **File**: [`DriveTools.psm1`](../DriveTools.psm1#L1310-L1397)
 * **Description**:
   The cmdlet defines and resolves `$resolvedPath` from the input parameter `-RootPath` at line 1322:
   ```powershell
@@ -49,7 +49,7 @@ This report documents the findings from a detailed architectural analysis, stati
 Running static analysis over the codebase highlights several areas of improvement:
 
 ### Empty Catch Blocks (`PSAvoidUsingEmptyCatchBlock`)
-* **File**: [`DriveTools.GUI.ps1`](file:///c:/Users/ajjuk/Documents/PowerShell/Modules/DriveTools/DriveTools.GUI.ps1) (Lines 278, 490, 507, 599, 601)
+* **File**: [`DriveTools.GUI.ps1`](../DriveTools.GUI.ps1) (Lines 278, 490, 507, 599, 601)
 * **Description**: Empty `catch {}` statements are used to suppress exceptions. This hides errors and violates the project standard.
 * **Remediation**: In accordance with rule **#7 (PSAvoidEmptyCatchBlock Compliance)**, change empty catch blocks to explicitly assign the error object and document the exception reasoning:
   ```powershell
@@ -59,13 +59,13 @@ Running static analysis over the codebase highlights several areas of improvemen
   ```
 
 ### Missing UTF-8 BOM encoding (`PSUseBOMForUnicodeEncodedFile`)
-* **File**: [`DriveTools.psd1`](file:///c:/Users/ajjuk/Documents/PowerShell/Modules/DriveTools/DriveTools.psd1)
+* **File**: [`DriveTools.psd1`](../DriveTools.psd1)
 * **Description**: PSScriptAnalyzer flags that `DriveTools.psd1` contains non-ASCII characters (e.g., the Unicode Em-Dash `—`) but is saved without a UTF-8 Byte Order Mark (BOM).
 * **Impact**: Can cause parsing crashes in Windows PowerShell 5.1 when executed on systems using legacy ANSI code pages.
 * **Remediation**: Re-save `DriveTools.psd1` using **UTF-8 with BOM** encoding.
 
 ### Redundant UI Lookups & Unused Variable Assignments
-* **File**: [`DriveTools.GUI.ps1`](file:///c:/Users/ajjuk/Documents/PowerShell/Modules/DriveTools/DriveTools.GUI.ps1)
+* **File**: [`DriveTools.GUI.ps1`](../DriveTools.GUI.ps1)
   - **Line 233**: `$chkAdvancedDetails = $window.FindName('ChkAdvancedDetails')` is assigned but never used, while Line 556 executes the exact same lookup again redundantly.
   - **Line 269**: `$opts = $window.FindName('ChkShowDetails')` is assigned but never used.
   - **Line 336**: The parameters `sender` and `eventArgs` in `Add_DataAdding` block trigger warnings due to shadowing automatic parameters and going unused.

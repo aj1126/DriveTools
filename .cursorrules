@@ -1,5 +1,5 @@
 # DriveTools Workspace Cursor Rules
 
 This workspace extends the global AI guidelines. Please refer to:
-- Global Rules: [~/.global_ai_rules.md](file:///C:/Users/ajjuk/.global_ai_rules.md)
-- Project-Scoped Rules: [.agents/AGENTS.md](file:///c:/Users/ajjuk/Documents/PowerShell/Modules/DriveTools/.agents/AGENTS.md)
+- Global Rules: [~/.global_ai_rules.md](~/.global_ai_rules.md)
+- Project-Scoped Rules: [.agents/AGENTS.md](.agents/AGENTS.md)
